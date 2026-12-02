@@ -1,0 +1,277 @@
+
+:root {
+  --accent: #0d9488;
+  --accent-glow: rgba(13, 148, 136, 0.28);
+  --bg-mesh-1: #eef2ff;
+  --bg-mesh-2: #ccfbf1;
+  --bg-mesh-3: #fef3c7;
+  --card-bg: rgba(255, 255, 255, 0.82);
+  --card-border: rgba(255, 255, 255, 0.65);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-border: rgba(148, 163, 184, 0.45);
+  --pill-bg: rgba(241, 245, 249, 0.9);
+  --shadow-card: 0 24px 48px -12px rgba(15, 23, 42, 0.16);
+  --scene-bg: linear-gradient(145deg, #312e81 0%, #0f766e 58%, #0e7490 100%);
+}
+
+[data-theme="dark"] {
+  --bg-mesh-1: #090d1f;
+  --bg-mesh-2: #082f2e;
+  --bg-mesh-3: #1e1b4b;
+  --card-bg: rgba(15, 23, 42, 0.82);
+  --card-border: rgba(148, 163, 184, 0.2);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --input-bg: rgba(30, 41, 59, 0.85);
+  --input-border: rgba(148, 163, 184, 0.3);
+  --pill-bg: rgba(30, 41, 59, 0.85);
+  --shadow-card: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+  --scene-bg: linear-gradient(145deg, #0f172a 0%, #134e4a 60%, #1e1b4b 100%);
+}
+
+.ep-login-root {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 12% 18%, var(--bg-mesh-2) 0%, transparent 45%),
+    radial-gradient(circle at 88% 15%, var(--bg-mesh-3) 0%, transparent 40%),
+    radial-gradient(circle at 75% 85%, var(--bg-mesh-1) 0%, transparent 50%),
+    var(--bg-mesh-1);
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+.ep-page-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+.ep-scene-panel {
+  position: relative;
+  background: var(--scene-bg);
+  color: #ffffff;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.ep-brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.ep-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.05rem;
+  backdrop-filter: blur(8px);
+}
+
+.ep-scene-stage {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+}
+
+.ep-classroom-item {
+  position: absolute;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ep-drift {
+  animation: epDrift 6s ease-in-out infinite;
+}
+
+@keyframes epDrift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.ep-auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+}
+
+.ep-top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ep-ctrl {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ep-card-wrap {
+  width: 100%;
+  max-width: 450px;
+  margin: 0.75rem auto;
+  perspective: 1200px;
+}
+
+.ep-card-flipper {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.ep-card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ep-glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+  backface-visibility: hidden;
+}
+
+.ep-card-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.ep-owl-svg {
+  width: 78px;
+  height: 78px;
+  overflow: visible;
+  display: block;
+  margin: 0 auto 0.4rem;
+}
+
+.ep-wing-l, .ep-wing-r {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+}
+.ep-owl-svg.covering .ep-wing-l { transform: translate(16px, -22px) rotate(-25deg); }
+.ep-owl-svg.covering .ep-wing-r { transform: translate(-16px, -22px) rotate(25deg); }
+.ep-owl-svg.peeking .ep-wing-l { transform: translate(16px, -22px) rotate(-25deg); }
+.ep-owl-svg.peeking .ep-wing-r { transform: translate(-4px, -4px) rotate(6deg); }
+.ep-owl-svg.shake { animation: epShake 0.45s ease; }
+.ep-owl-svg.jump { animation: epJump 0.6s ease; }
+
+@keyframes epShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px) rotate(-4deg); }
+  75% { transform: translateX(8px) rotate(4deg); }
+}
+@keyframes epJump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-16px) scale(1.08); }
+}
+
+.ep-role-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  background: var(--pill-bg);
+  padding: 0.3rem;
+  border-radius: 14px;
+  margin: 0.85rem 0 1.1rem;
+}
+
+.ep-role-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.48rem 0.25rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.ep-role-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.ep-field {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.ep-input {
+  width: 100%;
+  padding: 1.05rem 2.6rem 0.45rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 12px;
+  outline: none;
+}
+.ep-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.ep-label {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: all 0.18s ease;
+}
+
+.ep-input:focus + .ep-label,
+.ep-input:not(:placeholder-shown) + .ep-label {
+  top: 0.4rem;
+  transform: translateY(0);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ep-submit {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -6px var(--accent-glow);
+}
+
+@media (max-width: 900px) {
+  .ep-page-shell { grid-template-columns: 1fr; }
+  .ep-scene-panel { padding: 1.25rem; min-height: 190px; }
+  .ep-scene-stage { min-height: 100px; }
+  .ep-auth-panel { padding: 1.25rem 1rem; }
+}
